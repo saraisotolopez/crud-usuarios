@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRUD Usuarios</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Gestión de Usuarios</h1>
+    <a class="btn btn-nuevo" href="/usuarios/nuevo">+ Nuevo usuario</a>
+
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Edad</th><th>Acciones</th></tr>
+      </thead>
+      <tbody>
+        <% usuarios.forEach(u => { %>
+          <tr>
+            <td><%= u.id %></td>
+            <td><%= u.nombre %></td>
+            <td><%= u.correo %></td>
+            <td><%= u.edad ?? '-' %></td>
+            <td class="acciones">
+              <a class="btn btn-editar" href="/usuarios/<%= u.id %>/editar">Editar</a>
+              <form action="/usuarios/<%= u.id %>/eliminar" method="POST" style="display:inline">
+                <button class="btn btn-eliminar" type="submit" onclick="return confirm('¿Eliminar este usuario?')">Eliminar</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+        <% if (usuarios.length === 0) { %>
+          <tr><td colspan="5" class="vacio">No hay usuarios registrados todavía.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
