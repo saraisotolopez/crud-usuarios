@@ -11,16 +11,18 @@ HTML y CSS
 Git y GitHub
 Render
 Estructura
-crud-usuarios/
-├── public/
-│   └── style.css
-├── views/
-│   ├── index.ejs
-│   └── form.ejs
-├── db.js
-├── server.js
-├── package.json
+
+crud-usuarios/ 
+├── public/ 
+│ └── style.css 
+├── views/ │ 
+├── index.ejs 
+│ └── form.ejs 
+├── db.js 
+├── server.js 
+├── package.json 
 └── .gitignore
+
 Base de datos
 
 Se utiliza PostgreSQL con la tabla usuarios.
